@@ -1,0 +1,29 @@
+name: QA Pipeline
+on:
+  push:
+  pull_request:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps
+      - name: Run tests (pytest)
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          TEST_MEMBER_EMAIL: ${{ secrets.TEST_MEMBER_EMAIL }}
+          TEST_MEMBER_PASSWORD: ${{ secrets.TEST_MEMBER_PASSWORD }}
+        run: pytest -q --junitxml=artifacts/junit-report.xml || true
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: artifacts/
