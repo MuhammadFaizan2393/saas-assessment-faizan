@@ -1,4 +1,4 @@
-# Boards SaaS QA — Assessment (Playwright Python)
+# Boards SaaS QA (Playwright Python)
 
 **Repository:** `saas-assessment-faizan`  
 **Author:** Muhammad Faizan ([@MuhammadFaizan2393](https://github.com/MuhammadFaizan2393))  
